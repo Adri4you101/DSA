@@ -1,26 +1,10 @@
-class Solution {
+class Solution:
+    def twoSum(self, nums: List[int], target: int) -> List[int]:
+        prevMap = {}  # val : index
 
-    /**
-     * @param Integer[] $nums
-     * @param Integer $target
-     * @return Integer[]
-     */
-    function twoSum($nums, $target) {
-        $map = []; // valor => índice
-        
-        foreach ($nums as $i => $num) {
-            
-            $complement = $target - $num;
-            
-            // Si el complemento ya existe, hemos encontrado la solución
-            if (isset($map[$complement])) {
-                return [$map[$complement], $i];
-            }
-            
-            // Guardamos el número actual en el mapa
-            $map[$num] = $i;
-        }
-        
-        return []; // por si no hay solución
-    }
-}
+        for i, n in enumerate(nums):
+            diff = target - n
+            if diff in prevMap:
+                return [prevMap[diff], i]
+            prevMap[n] = i
+        return
